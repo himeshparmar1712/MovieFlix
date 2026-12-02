@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWorld | Booking</title>
+<link rel="stylesheet" href="../css/booking.css">
+<script defer src="../js/booking.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="logo" href="../html/home.html">
+  CINE<span>WORLD</span></a>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <nav id="mainNav"><a href="../html/home.html">Home</a>
+    <a href="../html/movies.html">Movies</a>
+    <a href="../html/details.html">Details</a>
+    <a class="active" href="../html/booking.html">Booking</a>
+  </nav><a class="nav-login" href="#account">My account</a>
+</header>
+<main class="page-wrap">
+  <section class="page-banner">
+    <p class="eyebrow">YOUR CINEMA EXPERIENCE</p>
+    <h1>Book your <span>tickets</span></h1>
+    <p>Sign in, select your show, seats and snacks, then review your  booking.</p>
+  </section>
+  <section class="booking-layout">
+    <div class="booking-main">
+      <section class="panel" id="account"><div class="panel-heading"><span class="step">01</span>
+        <div><h2>Your account</h2>
+          <p class="muted">Register a  account or sign in on this device.</p>
+        </div></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+        <form id="loginForm" class="account-form">
+          <label>Email<input type="email" id="loginEmail" required placeholder="you@example.com"></label>
+          <label>Password<input type="password" id="loginPassword" required minlength="6" placeholder="At least 6 characters"></label>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <p class="form-message" id="loginMessage"></p>
+        </form>
+        <form id="registerForm" class="account-form hidden">
+          <label>Full name<input id="registerName" required placeholder="Your name"></label>
+          <label>Email<input type="email" id="registerEmail" required placeholder="you@example.com"></label>
+          <label>Mobile number<input type="tel" id="registerPhone" required pattern="[0-9]{10}" placeholder="10 digit mobile number"></label>
+          <label>Password<input type="password" id="registerPassword" required minlength="6" placeholder="At least 6 characters"></label>
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <p class="form-message" id="registerMessage"></p>
+        </form>
+        <p id="signedInMessage" class="signed-in hidden"></p>
+      </section>
+      <section class="panel"><div class="panel-heading"><span class="step">02</span><div><h2>Choose your show</h2><p class="muted">Select your movie, theatre, date and showtime.</p></div></div>
+        <div class="form-grid"><label>Movie<select id="bookingMovie"></select></label>
+          <label class="full">Select Theatre<select id="theatreName" required>
+            <option value="">Choose theatre</option>
+            <option value="PVR Cinemas ">PVR Cinemas </option>
+            <option value="INOX ">INOX </option>
+            <option value="Cinépolis ">Cinépolis </option>
+            <option value="MovieTime ">MovieTime </option>
+        </select></label>
+        <label>Date<input type="date" id="showDate" required></label>
+        <label>Showtime<select id="showTime">
+          <option value="10:00 AM">10:00 AM</option>
+          <option value="01:30 PM">01:30 PM</option>
+          <option value="06:30 PM">06:30 PM</option>
+          <option value="09:30 PM">09:30 PM</option>
+        </select></label>
+      </div>
+        <p class="notice"> times are examples only. Replace them with confirmed showtimes from the chosen theatre.</p>
+      </section>
+      <section class="panel"><div class="panel-heading"><span class="step">03</span><div><h2>Select your seats</h2><p class="muted">Choose seats by category. Maximum 8 seats per demo booking.</p></div></div>
+        <div class="screen">SCREEN THIS WAY</div><div class="seat-legend"><span><i class="seat-sample silver"></i> Silver ₹200</span><span><i class="seat-sample gold"></i> Gold ₹220</span><span><i class="seat-sample platinum"></i> Platinum ₹280</span><span><i class="seat-sample taken"></i> Booked</span></div>
+        <div id="seatMap" class="seat-map"></div><p class="muted small" id="seatHint">Select seats to continue.</p>
+      </section>
+      <section class="panel"><div class="panel-heading"><span class="step">04</span><div><h2>Food & beverages</h2><p class="muted">Add snacks to your order.</p></div></div><div id="foodList" class="food-list"></div></section>
+      <section class="panel"><div class="panel-heading"><span class="step">05</span><div><h2>Payment</h2><p class="muted"> checkout only; no real payment is collected.</p></div></div>
+        <label>Payment method<select id="paymentMethod">
+          <option>UPI </option>
+          <option>Credit / Debit Card </option>
+          <option>Pay at counter </option></select></label>
+        <button class="btn btn-primary wide" id="confirmBooking">Confirm demo booking</button><p class="form-message" id="bookingMessage"></p>
+      </section>
+    </div>
+    <aside class="summary-panel"><p class="eyebrow">YOUR ORDER</p><h2>Booking summary</h2><div id="summaryMovie" class="summary-row"><span>Movie</span><b>Not selected</b></div><div id="movieTicketPrice" class="notice">Gold ticket reference: ₹220</div><div id="summarySeats" class="summary-row"><span>Seats</span><b>0</b></div><div id="summarySeatTypes" class="summary-row"><span>Seat price</span><b>Choose seats</b></div><div id="summaryFood" class="summary-row"><span>Food</span><b>₹0</b></div><div class="summary-row"><span>Tickets</span><b id="ticketTotal">₹0</b></div><div class="summary-total"><span>Total</span><strong id="grandTotal">₹0</strong></div><div id="ticketResult" class="ticket-result hidden"></div></aside>
+  </section>
+</main><footer><a class="logo" href="../html/home.html">CINE<span>WORLD</span></a><small>Front-end demonstration. Use a secure backend and payment gateway for a real business.</small>
+</footer>
+</body>
+</html>

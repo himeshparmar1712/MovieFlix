@@ -1,0 +1,25 @@
+const CINE_MOVIES = [
+ {id:"ramayana",poster:"../img/ramayan.jfif",title:"Ramayana",language:"Hindi",genre:"Epic / Mythological",duration:"Check theatre",status:"now",description:"A mythological epic. Confirm the exact title and show listing with the selected theatre.",goldPrice:220},
+ {id:"gunmaaster",poster:"../img/gunmaster g9.jfif",title:"Gunmaaster G9",language:"Hindi",genre:"Action / Romance / Thriller",duration:"Check theatre",status:"now",description:"An action and romance title. Confirm its current theatre listing.",goldPrice:220},
+ {id:"yeh-prem",poster:"../img/yeh prem mol liya.jfif",title:"Yeh Prem Mol Liya",language:"Hindi",genre:"Drama / Family / Romance",duration:"2h 53m (listing)",status:"now",description:"A family drama. Confirm the current show listing.",goldPrice:220},
+ {id:"king-salangpur",poster:"../img/king of salangpur.jfif",title:"King of Salangpur",language:"Gujarati",genre:"Devotional / Drama",duration:"Check theatre",status:"now",description:"A Gujarati devotional drama. Confirm the current show listing.",goldPrice:220},
+ {id:"hexed",poster:"../img/hexed.jfif",title:"Hexed",language:"English / Hindi",genre:"Animation / Fantasy",duration:"Check theatre",status:"now",description:"An animated fantasy title. Confirm language and show format.",goldPrice:220},
+ {id:"hail-mary",poster:"../img/hail mary.jfif",title:"Hail Mary",language:"Malayalam",genre:"Drama",duration:"Check theatre",status:"now",description:"Confirm the exact film and current theatre listing.",goldPrice:220},
+ {id:"drishyam-conclusion",poster:"../img/drishyam.jfif",title:"Drishyam The Conclusion",language:"Hindi",genre:"Thriller / Drama",duration:"Check theatre",status:"now",description:"A suspense drama. Confirm the exact title and current theatre listing.",goldPrice:220},
+ {id:"udta-teer",poster:"../img/udta teer.jfif",title:"Udta Teer",language:"Hindi",genre:"Comedy / Drama",duration:"Check theatre",status:"now",description:"Confirm the current theatre listing.",goldPrice:220},
+ {id:"pyre",poster:"../img/pure.jfif",title:"Pyre",language:"Hindi",genre:"Drama",duration:"Check theatre",status:"now",description:"A drama title. Confirm the current theatre listing.",goldPrice:220},
+ {id:"cosmic-samson",poster:"../img/cismic.jfif",title:"Cosmic Samson",language:"Malayalam",genre:"Drama / Fantasy",duration:"Check theatre",status:"now",description:"Confirm the exact title and current theatre listing.",goldPrice:220},
+ {id:"focker-in-law",poster:"../img/focker in law.jfif",title:"Focker-In-Law",language:"English",genre:"Comedy",duration:"Check theatre",status:"now",description:"A comedy title. Confirm the current theatre listing.",goldPrice:220},
+ {id:"doraemon",poster:"../img/doraemon.jfif",title:"Doraemon: Castle of the Undersea Devil",language:"Hindi",genre:"Animation / Adventure",duration:"Check theatre",status:"now",description:"An animated adventure. Confirm the current theatre listing.",goldPrice:220},
+ {id:"ruff-tuff-kanya",poster:"../img/ruff and taff.jfif",title:"Ruff and Tuff Kanya",language:"Gujarati",genre:"Drama / Romance / Family / Comedy",duration:"2h 8m (listing)",status:"now",description:"A Gujarati family entertainer. Confirm the current theatre listing.",goldPrice:220},
+ {id:"godzilla-minus-zero",poster:"../img/godzilaa.jfif",title:"Godzilla Minus Zero",language:"Japanese / English",genre:"Sci-Fi / Action",duration:"Check theatre",status:"now",description:"Confirm the exact title, language and current theatre listing.",goldPrice:220},
+ {id:"you-can-see-everything",poster:"../img/you can seeml everything.jfif",title:"You Can See Everything",language:"English",genre:"Drama",duration:"Check theatre",status:"now",description:"Confirm the exact title and current theatre listing.",goldPrice:220}
+];
+function getMovie(id){return CINE_MOVIES.find(m=>m.id===id)||CINE_MOVIES[0]}
+function saveMovie(id){localStorage.setItem("cineSelectedMovie",id)}
+function movieCard(movie){return `<article class="movie-card"><div class="movie-poster">${movie.poster?`<img src="${movie.poster}" alt="${movie.title} poster" loading="lazy" onerror="this.onerror=null;this.parentElement.innerHTML='';this.parentElement.classList.add('poster-missing');this.parentElement.textContent='POSTER UNAVAILABLE'">`:`<div class="poster-missing">POSTER UNAVAILABLE</div>`}</div><div class="movie-info"><span class="status">NOW SHOWING</span><h3>${movie.title}</h3><p>${movie.language} · ${movie.genre}</p><p class="card-price">Tickets from ₹200</p><a href="details.html?movie=${movie.id}" data-movie="${movie.id}">VIEW DETAILS →</a></div></article>`}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-movie]");if(a)saveMovie(a.dataset.movie)});
+document.addEventListener("DOMContentLoaded",()=>{
+ const b=document.getElementById("menuToggle"),n=document.getElementById("mainNav");if(b&&n)b.addEventListener("click",()=>n.classList.toggle("open"));
+ const grid=document.getElementById("homeMovies");if(grid)grid.innerHTML=CINE_MOVIES.slice(0,4).map(movieCard).join("");
+});

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWorld | Movies</title><link rel="stylesheet" href="../css/movies.css">
+<script defer src="../js/movies.js"></script></head>
+<body>
+<header class="site-header">
+  <a class="logo" href="../html/home.html">CINE<span>WORLD</span></a>
+  <button class="menu-toggle" id="menuToggle">☰</button><nav id="mainNav">
+    <a href="../html/home.html">Home</a>
+    <a class="active" href="../html/movies.html">Movies</a>
+    <a href="../html/details.html">Details</a> 
+    <a href="../html/booking.html">Booking</a></nav>
+    <a class="nav-login" href="../html/booking.html">Login / Register</a>
+  </header>
+<main class="page-wrap">
+  <section class="page-banner">
+    <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+    <h1>Explore <span>Movies</span></h1>
+    <p>Browse the movie catalogue and compare ticket prices before booking.</p>
+  </section>
+  <section class="filter-panel">
+    <label>Search<input id="searchInput" type="search" placeholder="Search movie title..."></label>
+    <label>Language<select id="languageFilter">
+      <option value="all">All languages</option>
+      <option>Hindi</option>
+      <option>Gujarati</option>
+      <option>English</option>
+      <option>Kannada</option>
+      <option>Telugu</option>
+      <option>Tamil</option>
+    </select></label>
+    <label>Listing<select id="statusFilter">
+      <option value="all">All listings</option>
+      <option value="now">Now showing</option>
+      <option value="soon">Coming soon</option>
+    </select></label>
+  </section>
+  <p class="notice"><b>Note:</b> This is a front-end demo catalogue. Confirm current movie availability and showtimes with the theatre you select.</p>
+  <div class="results-line">
+    <h2 id="resultsTitle">Movies</h2>
+    <span id="resultCount"></span></div>
+  <div class="movie-grid" id="movieGrid"></div>
+  <p class="empty-state hidden" id="emptyState">No matching movies. Try another search or filter.</p>
+</main>
+<footer>
+  <a class="logo" href="../html/home.html">CINE<span>WORLD</span></a>
+  <small>Availability and showtimes vary by theatre.</small></footer>
+</body>
+</html>
